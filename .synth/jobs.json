@@ -1,0 +1,10 @@
+{
+  "jobs": [
+    {
+      "id": "compile-community-grounds-growing-station",
+      "kind": "compile",
+      "source": "source/community-grounds-growing-station.vibe",
+      "out": "dist/community-grounds-growing-station.hmc"
+    }
+  ]
+}

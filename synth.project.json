@@ -1,0 +1,10 @@
+{
+  "schema": "synth.project/v2",
+  "name": "community-grounds-growing-station",
+  "domain": "made_world",
+  "entity_iri": "https://qualia.poiesis.org/entities/community-grounds-growing-station",
+  "entry_source": "source/community-grounds-growing-station.vibe",
+  "actuation_source": "source/actuation.vibe",
+  "manifest": "manifest.q42.yaml",
+  "license": "CC-BY-NC-ND-4.0"
+}
