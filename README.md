@@ -10,7 +10,7 @@
 
 - **Class:** `made:AgriculturalDevice`
 - **SI Dimensions:** `2.60 m (L) × 1.85 m (W) × 1.72 m (H)` · **Mass:** `245.0 kg`
-- **Extraction & Upgrade Lineage:** Extracted & upgraded from C:/github/ecopunk/assets/reference/community-grounds-growing-station/master.vibe, C:/github/poiesis/game-demo, and the Community Grounds 'Shared Hydroponics & Reed Beds' reference illustration.
+- **Extraction & Upgrade Lineage:** Extracted & upgraded from <workspace>/ecopunk/assets/reference/community-grounds-growing-station/master.vibe, <workspace>/poiesis/game-demo, and the Community Grounds 'Shared Hydroponics & Reed Beds' reference illustration.
 
 ## 2. Authored Sub-Assemblies & Multi-Clip Kinetics (`42` parts, `63` morphism calls)
 

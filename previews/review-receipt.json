@@ -58,7 +58,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 376232,
-    "path": "\\\\?\\C:\\github\\synth\\target-prod\\runs\\community-grounds-growing-station-20261121-015620-398d09\\community-grounds-growing-station.10d",
+    "path": "\\/?/<workspace>/synth\\target-prod\\runs/community-grounds-growing-station-20261121-015620-398d09/community-grounds-growing-station.10d",
     "sha256": "80dfa865c76572d75a6c1e459fc5af7fdd08d114f6d18b9f387d85b6c1b7024f"
   },
   "textures": {

@@ -22,7 +22,7 @@
 @prefix port:   <urn:qualia:design:community-grounds-growing-station:port:> .
 
 design:rev1 a made:Artefact , made:AgriculturalDevice , dcat:Dataset ;
-    owl:sameAs <did:q42:design:community_grounds_growing_station> ;
+    qualia:hasQualifiedIdentifier <did:q42:design:community_grounds_growing_station> ;
     dct:identifier <urn:qualia:design:community-grounds-growing-station:rev1> , <did:q42:design:community_grounds_growing_station> ;
     rdfs:label "Community Grounds Stepped NFT Hydroponic & Reed-Bed Biofilter Station"@en ;
     dct:title "Community Grounds Stepped NFT Hydroponic & Reed-Bed Biofilter Station — Holographic 10D v2 & Hypermedia (.hmc) Digital Twin"@en ;
@@ -142,11 +142,12 @@ design:HumanRightsAttributionRule a q42:N3LogicRule ;
     q42:consequent "design:rev1 q42:humanRightsAttributionProtected true" .
 
 @prefix poiesis: <https://qualia.poiesis.org/ontology#> .
+@prefix qualia: <https://ns.civics.au/qualiadb/ontology#> .
 <https://qualia.poiesis.org/entities/community-grounds-growing-station> poiesis:canonicalMadeWorldTwin true ;
     <http://purl.org/dc/terms/creator> "Timothy Charles Holborn" ;
     <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by-nc-nd/4.0/> .
 <https://qualia.poiesis.org/entities/community-grounds-growing-station> poiesis:hasPlantingSocket <https://qualia.poiesis.org/entities/community-grounds-growing-station#nft_netpot_and_biofilter_reed_sockets> ;
-    poiesis:admitsBiosphereTwin <https://ecopunk.org/entity/taxa/brassica-oleracea> , <https://ecopunk.org/entity/taxa/phragmites-australis> .
+    poiesis:admitsBiosphereTwin <https://ns.civics.au/eco-intent/entity/taxa/brassica-oleracea> , <https://ns.civics.au/eco-intent/entity/taxa/phragmites-australis> .
 
 {
     ?enclosure poiesis:hasPlantingSocket ?sock ;

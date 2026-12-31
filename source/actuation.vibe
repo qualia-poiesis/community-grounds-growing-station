@@ -1,25 +1,74 @@
-// community-grounds-growing-station — Runtime Mechanism Actuation, Socket Binding & Observation Summary
-export fn on_spawn(ctx) {
-    return {
-        entity_iri: "https://qualia.poiesis.org/entities/community-grounds-growing-station",
+// Community Grounds Growing Station (community-grounds-growing-station) runtime actuation — commons_utility_facility
+// Canonical namespace: https://ns.civics.au/poiesis/ontology#
+// Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0
+import "vibe:0.1/math" as math;
+requires [capability("capability.invoke")];
+
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
+
+effect fn on_spawn(terrain_y: f64, epoch_year: f64) {
+    return capability.invoke("civics.commons.utility_state", {
+        entity_iri: "https://ns.civics.au/poiesis/entities/community-grounds-growing-station",
+        ontology_ns: "https://ns.civics.au/poiesis/ontology#",
         domain: "made_world",
-        grounded_datum_y_m: 0.0,
-        mechanism_state: "stowed_nominal",
-        active_socket_bindings: 2
+        asset_class: "commons_utility_facility",
+        footprint_m: [2.38, 1.6, 2.064],
+        mass_kg: 245.0,
+        grounded_datum_y_m: terrain_y,
+        operational_state: "service_ready",
+        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
+        non_violent: true
+    });
+}
+
+effect fn on_tick(load_01: f64, time_s: f64, env_input: f64) {
+    let two_pi = 6.283185307179586;
+    let clamped_load = clamp(load_01, 0.0, 1.0);
+    let phase = 0.5 + 0.5 * math.sin(two_pi * 0.04 * time_s);
+    return capability.invoke("civics.commons.utility_state", {
+        entity_iri: "https://ns.civics.au/poiesis/entities/community-grounds-growing-station",
+        capacity_utilisation_01: clamped_load,
+        pump_or_flow_cycle_01: phase,
+        env_input: clamp(env_input, 0.0, 30.0),
+        static_datum: true
+    });
+}
+
+pure fn on_trigger(trigger_id: f64, distance_m: f64) {
+    let active = if distance_m < 18.0 { 1.0 } else { 0.0 };
+    return {
+        trigger_id: trigger_id,
+        proximity_active: active,
+        interaction_radius_m: 18.0,
+        non_violent: true
     };
 }
 
-export fn on_tick(state, env) {
-    let load_factor = if env.thermal_load_kw != () { env.thermal_load_kw * 0.02 } else { 0.0 };
+pure fn on_macro(macro_id: f64, season_01: f64) {
     return {
-        morph_operational_deployment: if env.deployed == true { 1.0 } else { 0.0 },
-        morph_thermal_and_service_load: load_factor
+        macro_id: macro_id,
+        season_01: clamp(season_01, 0.0, 1.0),
+        epoch_span_from: 2013.0,
+        epoch_span_to: 2026.0
     };
 }
 
-export fn summarize_observation(state, env) {
+pure fn summarize_observation(state_01: f64, visitors: f64) {
     return {
-        summary: "community-grounds-growing-station: engineered made_world twin nominal; SKL2 mechanism + GTOP ports ready",
-        available_actions: ["nft_recirculation_pump", "biofilter_transfer_flow", "sump_float_level"]
+        entity_iri: "https://ns.civics.au/poiesis/entities/community-grounds-growing-station",
+        asset_class: "commons_utility_facility",
+        capacity_utilisation_01: clamp(state_01, 0.0, 1.0),
+        visitor_count: visitors,
+        summary: "Community Grounds Growing Station: static commons water/sanitation/grounds twin; flow ports and maintenance schedule addressable"
     };
 }
+
+let sample_spawn = on_spawn(0.0, 2025.0);
+let sample_tick = on_tick(0.5, 1.0, 2.0);
+let sample_trigger = on_trigger(1.0, 9.0);
+let sample_macro = on_macro(1.0, 0.5);
+let sample_summary = summarize_observation(0.65, 1.0);

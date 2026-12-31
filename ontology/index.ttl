@@ -4,9 +4,10 @@
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix design: <urn:qualia:design:community-grounds-growing-station:> .
 @prefix member: <urn:qualia:member:community-grounds-growing-station:> .
+@prefix qualia: <https://ns.civics.au/qualiadb/ontology#> .
 
 design:rev1 a dcat:Dataset ;
-    owl:sameAs <did:q42:design:community_grounds_growing_station> ;
+    qualia:hasQualifiedIdentifier <did:q42:design:community_grounds_growing_station> ;
     dct:title "Community Grounds Stepped NFT Hydroponic & Reed-Bed Biofilter Station Hypermedia Dataset"@en ;
     dct:publisher <https://github.com/qualia-poiesis> ;
     dcat:landingPage <https://github.com/qualia-poiesis/community-grounds-growing-station> ;
