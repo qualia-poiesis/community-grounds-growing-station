@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 762112,
-    "path": "\\\\?\\C:\\github\\poiesis\\community-grounds-growing-station\\dist\\community-grounds-growing-station.10d",
+    "path": "community-grounds-growing-station/dist/community-grounds-growing-station.10d",
     "sha256": "8884f613b90fc9af3538b4535e532b6acd13bf735ffad4df9aeec7366767003e"
   },
   "textures": {
     "asset_key": "outputs/community-grounds-growing-station.10d",
     "auto_discovered": true,
-    "hmc_path": "\\\\?\\C:\\github\\poiesis\\community-grounds-growing-station\\dist\\community-grounds-growing-station.hmc",
+    "hmc_path": "community-grounds-growing-station/dist/community-grounds-growing-station.hmc",
     "hmc_sha256": "0ec924fae94827438afbd9c64d8218a611a96272e88ab1f98d15de5c52874faf",
     "requested": 0,
     "resident": 0
